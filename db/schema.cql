@@ -1,0 +1,23 @@
+CREATE CONSTRAINT person_id IF NOT EXISTS
+FOR (p:Person) REQUIRE p.id IS UNIQUE;
+
+CREATE CONSTRAINT skill_name IF NOT EXISTS
+FOR (s:Skill) REQUIRE s.name IS UNIQUE;
+
+CREATE CONSTRAINT cert_name IF NOT EXISTS
+FOR (c:Certification) REQUIRE c.name IS UNIQUE;
+
+CREATE CONSTRAINT project_id IF NOT EXISTS
+FOR (pr:Project) REQUIRE pr.id IS UNIQUE;
+
+CREATE CONSTRAINT uni_name IF NOT EXISTS
+FOR (u:University) REQUIRE u.name IS UNIQUE;
+
+CREATE CONSTRAINT rfp_id IF NOT EXISTS
+FOR (r:RFP) REQUIRE r.id IS UNIQUE;
+
+CREATE INDEX person_timezone IF NOT EXISTS
+FOR (p:Person) ON (p.timezone);
+
+CREATE INDEX project_domain IF NOT EXISTS
+FOR (p:Project) ON (p.domain);
